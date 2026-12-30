@@ -1,0 +1,36 @@
+@prefix ex: <https://example.org/knowledge/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:KnowledgeAsset a owl:Class .
+ex:Guide a owl:Class ; rdfs:subClassOf ex:KnowledgeAsset .
+ex:Accelerator a owl:Class ; rdfs:subClassOf ex:KnowledgeAsset .
+ex:Video a owl:Class ; rdfs:subClassOf ex:KnowledgeAsset .
+ex:Repository a owl:Class ; rdfs:subClassOf ex:KnowledgeAsset .
+ex:Software a owl:Class ; rdfs:subClassOf ex:KnowledgeAsset .
+ex:implements a owl:ObjectProperty ; rdfs:domain ex:Accelerator ; rdfs:range skos:Concept .
+ex:usesTool a owl:ObjectProperty ; rdfs:range ex:Software .
+ex:privacyMode a owl:DatatypeProperty .
+ex:body a owl:DatatypeProperty .
+ex:scheme a skos:ConceptScheme ; skos:prefLabel "Record integration vocabulary"@en .
+ex:resolution a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Entity resolution"@en ; skos:altLabel "entity matching", "record linkage", "record matching" .
+ex:patient a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Patient matching"@en ; skos:altLabel "match patient records", "link patient records", "patient records" ; skos:broader ex:resolution .
+ex:pprl a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Privacy-preserving record linkage"@en ; skos:altLabel "without exposing", "without sharing identifiers", "privacy-safe", "privacy preserving", "PPRL", "sensitive identifiers", "protected identifiers" ; skos:broader ex:resolution .
+ex:direct a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Direct identifier matching"@en ; skos:altLabel "non-privacy-preserving", "direct identifiers" ; skos:broader ex:resolution .
+ex:dedup a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Deduplication"@en ; skos:altLabel "duplicates", "duplicate", "deduplicate", "duplicate detection" ; skos:broader ex:resolution .
+ex:selection a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Tool selection"@en ; skos:altLabel "which software", "evaluate tools", "compare tools", "choose a tool", "tool selection" ; skos:related ex:resolution .
+ex:techniques a skos:Concept ; skos:inScheme ex:scheme ; skos:prefLabel "Matching techniques"@en ; skos:altLabel "matching algorithms", "techniques", "algorithms" ; skos:related ex:resolution .
+ex:guide1 a ex:KnowledgeAsset, ex:Guide ; dct:title "Record matching: methods and patterns" ; ex:body "A primer on deterministic and probabilistic entity resolution, blocking, matching algorithms and duplicate detection." ; dct:subject ex:techniques, ex:resolution, ex:dedup ; ex:privacyMode "general" ; prov:wasDerivedFrom ex:synthetic .
+ex:guide2 a ex:KnowledgeAsset, ex:Guide ; dct:title "Choosing an integration engine" ; ex:body "Compare software using throughput, deployment model, licensing, evaluation and operational criteria." ; dct:subject ex:selection ; ex:privacyMode "general" ; prov:wasDerivedFrom ex:synthetic .
+ex:protected a ex:KnowledgeAsset, ex:Accelerator ; dct:title "Protected cross-site linkage starter kit" ; ex:body "A privacy-preserving record linkage demonstration using synthetic patient records and protected identifiers." ; dct:subject ex:patient ; ex:implements ex:pprl ; ex:usesTool ex:engine ; dct:hasPart ex:repo, ex:video ; ex:privacyMode "protected" ; prov:wasDerivedFrom ex:synthetic .
+ex:plain a ex:KnowledgeAsset, ex:Accelerator ; dct:title "Direct identifier matching starter kit" ; ex:body "Match patient records using direct identifiers and remove duplicate records in a synthetic dataset." ; ex:implements ex:direct, ex:dedup ; ex:privacyMode "direct" ; prov:wasDerivedFrom ex:synthetic .
+ex:engine a ex:KnowledgeAsset, ex:Software ; dct:title "CipherLink (fictional tool)" ; ex:body "A configurable batch engine with command-line configuration and structured output." ; ex:privacyMode "protected" ; prov:wasDerivedFrom ex:synthetic .
+ex:repo a ex:KnowledgeAsset, ex:Repository ; dct:title "integration-starter / source" ; ex:body "Build instructions, dependencies, configuration and test fixtures." ; ex:privacyMode "protected" ; prov:wasDerivedFrom ex:synthetic .
+ex:video a ex:KnowledgeAsset, ex:Video ; dct:title "From configuration to execution" ; ex:body "A walkthrough of the setup screens, batch execution and reviewing output." ; ex:privacyMode "protected" ; prov:wasDerivedFrom ex:synthetic .
+ex:synthetic rdfs:label "Synthetic public demonstration data; not real enterprise content" .
+
+# Proposed mapping to verified NLM descriptor, not equivalence.
+ex:patient skos:relatedMatch <http://id.nlm.nih.gov/mesh/D008498> .
